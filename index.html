@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nezamak</title>
+<meta name="description" content="Nezamak builds business systems, custom software, AI integrations, websites and landing pages for companies in Egypt and the Gulf.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b6b60%27/%3E%3Cg transform=%27translate(10 10) scale(.69)%27%3E%3Cpath fill=%27%23f6f2ea%27 d=%27M8 24V32A24 24 0 0 0 56 32V24H45V32A13 13 0 0 1 19 32V24Z%27/%3E%3Crect fill=%27%23f0a23b%27 x=%2726%27 y=%276%27 width=%2712%27 height=%2712%27 rx=%273%27/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="Nezamak — Your system, done right.">
+<meta property="og:description" content="Business systems, custom software, AI integrations, websites and landing pages for companies in Egypt and the Gulf.">
+<meta name="theme-color" content="#0b6b60">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident studio website, warm and precise, bilingual
+   IDEA   the ن mark: a system (the bowl) that holds the client's idea (the saffron dot), built from modules
+   PICTURE a full-width Nile board where each service is a working module snapped around the ن
+   COLOUR limestone ground, Nile green dominant fields, ink text, one saffron accent (brand tokens)
+   TYPE   Readex Pro 600 for titles, Readex Pro 400 for text, Arabic and Latin from one family
+   LAYOUT laptop: title and pitch across the top, board full width below; phone: title, board, actions stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f2ea,#0d171b);--raised:light-dark(#ffffff,#15232a);--ink:light-dark(#0f1f24,#eee8dc);--muted:light-dark(#4e5c60,#a6b1b2);--line:light-dark(#e0d8c8,#263840);
+--nile:light-dark(#0b6b60,#44c1ab);--on-nile:light-dark(#ffffff,#06201c);--soft:light-dark(#d8ece6,#123a35);--saffron:light-dark(#f0a23b,#f4b252);--on-saffron:#1a1408;
+--band:light-dark(#0b6b60,#0f3f39);--on-band:light-dark(#ffffff,#eee8dc);--band-muted:light-dark(#cfe6e0,#a9cfc7);--clay:light-dark(#b3452d,#e67a60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro","Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:20px;line-height:1.3;letter-spacing:0}
+p{margin:0}
+.muted{color:var(--muted)}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3{letter-spacing:0;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:500;font-size:16px;line-height:1;font-family:inherit;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--nile);color:var(--on-nile)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.light{background:var(--bg);color:var(--ink)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:22px;letter-spacing:-.02em;flex:none}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.lang{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.nav .btn{min-height:44px}
+@media(max-width:900px){.links{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:420px){.nav .btn{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-bottom:clamp(28px,4vw,48px)}
+.hero h1 span{color:var(--nile);display:block}
+.pitch{display:grid;gap:22px}
+.pitch p{font-size:18px;color:var(--muted);max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.promise{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0;font-size:15px}
+.promise li{display:flex;align-items:center;gap:8px}
+.promise li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--saffron);flex:none}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* the board */
+.board{background:var(--band);padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cell{background:var(--raised);border-radius:20px;padding:18px;display:grid;gap:12px;align-content:start;min-height:200px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.cell .tag{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
+.cell .tag b{font-weight:500;color:var(--nile)}
+.mark{background:transparent;box-shadow:none;place-items:center;align-content:center;padding:0;border:2px solid color-mix(in srgb,var(--on-band) 25%,transparent)}
+.mark svg{width:min(62%,220px);height:auto}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.bar i{display:block;height:10px;border-radius:4px;background:var(--soft)}
+.bar i b{display:block;height:100%;border-radius:4px;background:var(--nile)}
+.bar em{font-style:normal;text-align:end;color:var(--ink);font-variant-numeric:tabular-nums}
+.phone{width:132px;margin-inline:auto;border:2px solid var(--line);border-radius:22px;padding:14px 10px;display:grid;gap:7px}
+.phone div{height:30px;border-radius:8px;background:var(--soft);display:flex;align-items:center;gap:8px;padding-inline:8px}
+.phone div::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--nile);flex:none}
+.phone div:nth-child(2)::before{background:var(--saffron)}
+.phone div span{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 25%,transparent);flex:1}
+.chat{display:grid;gap:8px;font-size:14px;line-height:1.45}
+.chat p{padding:9px 12px;border-radius:14px;max-width:88%}
+.chat .u{background:var(--soft);justify-self:end;border-end-end-radius:4px}
+.chat .a{background:var(--nile);color:var(--on-nile);border-end-start-radius:4px}
+.browser{border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.browser .top{display:flex;gap:5px;padding:8px;border-bottom:2px solid var(--line)}
+.browser .top i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.browser .pg{padding:12px;display:grid;gap:7px}
+.browser .pg i{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.browser .pg i:first-child{height:16px;width:70%;background:var(--ink)}
+.browser .pg i:nth-child(2){width:90%}.browser .pg i:nth-child(3){width:60%}
+.browser .pg b{display:block;width:44%;height:22px;border-radius:6px;background:var(--nile);margin-top:4px}
+.landing{display:grid;gap:10px}
+.landing strong{font-size:19px;line-height:1.25}
+.landing .field{height:40px;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;padding-inline:12px;color:var(--muted);font-size:14px}
+.landing .go{height:40px;border-radius:10px;background:var(--saffron);color:var(--on-saffron);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mark{grid-column:1/-1;min-height:150px}.mark svg{width:120px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* services */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--muted);font-size:18px}
+@media(max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}
+.svc{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.4fr) 10em;gap:16px 28px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.ico{width:64px;height:64px;border-radius:16px;background:var(--soft);display:grid;place-items:center}
+.ico svg{width:34px;height:34px;fill:none;stroke:var(--nile);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.svc li:nth-child(3) .ico{background:var(--nile)}.svc li:nth-child(3) .ico svg{stroke:var(--on-nile)}
+.svc h3 small{display:block;font-size:15px;font-weight:500;color:var(--nile);margin-top:4px}
+.svc .lead{margin-top:8px;color:var(--muted)}
+.svc ul{margin:0;padding-inline-start:18px;display:grid;gap:6px}
+.svc ul li{display:list-item;padding:0;border:0}
+.svc ul li::marker{color:var(--saffron)}
+.time{font-size:14px;color:var(--muted)}
+.time b{display:block;font-size:18px;color:var(--ink);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.svc li{grid-template-columns:56px minmax(0,1fr)}.svc li>ul,.svc li>.time{grid-column:2}.ico{width:56px;height:56px}}
+/* process */
+.process{background:var(--soft)}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.route::before{content:"";position:absolute;inset-inline-start:23px;inset-inline-end:calc((100% - 72px)/4 - 23px);top:21px;height:4px;border-radius:2px;background:var(--nile)}
+.route li{position:relative;display:grid;gap:10px;align-content:start}
+.stop{width:46px;height:46px;border-radius:14px;background:var(--bg);border:4px solid var(--nile);position:relative}
+.route li:last-child .stop{background:var(--saffron);border-color:var(--saffron)}
+.route p{color:var(--muted)}
+@media(max-width:800px){.route{grid-template-columns:minmax(0,1fr);gap:28px}.route::before{inset-inline:21px auto;width:4px;height:auto;top:10px;bottom:10px}.route li{grid-template-columns:46px minmax(0,1fr);column-gap:18px}.route li h3,.route li p{grid-column:2}.route li .stop{grid-row:1/3}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.why div{background:var(--raised);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:8px}
+.why p{color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.stack li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted);direction:ltr}
+@media(max-width:700px){.why{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 56px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:500;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--nile);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--muted);max-width:60ch}
+@media(max-width:800px){.faq{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.contact{background:var(--band);color:var(--on-band)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 64px}
+.contact .side{display:grid;gap:18px;align-content:start}
+.contact .side p{color:var(--band-muted);font-size:18px}
+.ways{display:grid;gap:10px;margin-top:10px}
+.ways a{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:18px;direction:ltr;justify-content:flex-start}
+:lang(ar) .ways a{justify-content:flex-end}
+.ways a span{width:10px;height:10px;border-radius:3px;background:var(--saffron)}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font-weight:400;font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);background:var(--raised);border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.err{color:var(--clay);font-size:14px;min-height:1.2em}
+.out{display:none;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.out.on{display:grid}
+.out pre{white-space:pre-wrap;margin:0;background:var(--soft);border-radius:10px;padding:14px;font-size:14px;line-height:1.5;font-family:inherit;max-height:220px;overflow:auto}
+.out .ctas .btn{min-height:44px}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+.foot nav{display:grid;gap:6px;align-content:start}
+.foot nav a{text-decoration:none;color:var(--muted)}
+.foot nav a:hover{color:var(--ink)}
+.foot small{display:block;color:var(--muted);font-size:13px;margin-top:10px}
+@media(max-width:700px){.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m" viewBox="0 0 64 64"><path fill="var(--nile)" d="M8 24V32A24 24 0 0 0 56 32V24H45V32A13 13 0 0 1 19 32V24Z"/><rect fill="var(--saffron)" x="26" y="6" width="12" height="12" rx="3"/></symbol>
+  <symbol id="m2" viewBox="0 0 64 64"><path fill="var(--bg)" d="M8 24V32A24 24 0 0 0 56 32V24H45V32A13 13 0 0 1 19 32V24Z"/><rect fill="var(--saffron)" x="26" y="6" width="12" height="12" rx="3"/></symbol>
+</svg>
+
+<header>
+  <div class="nav wrap">
+    <a class="logo" href="#top" aria-label="Nezamak home"><svg><use href="#m"/></svg><span>nezamak</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#services" data-t="nServices">Services</a>
+      <a href="#process" data-t="nProcess">How we work</a>
+      <a href="#why" data-t="nWhy">Why Nezamak</a>
+      <a href="#faq" data-t="nFaq">FAQ</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button>
+    <a class="btn primary" href="#contact" data-t="cta">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band" style="padding-bottom:0">
+  <div class="hero wrap">
+    <h1><span data-t="h1a" style="color:var(--ink)">Your system,</span><span data-t="h1b">done right.</span></h1>
+    <div class="pitch">
+      <p data-t="sub">We design and build business systems, custom software and AI integrations, plus fast websites and landing pages, for companies in Egypt and the Gulf.</p>
+      <div class="ctas"><a class="btn primary" href="#contact" data-t="cta">Start a project</a><a class="btn ghost" href="#services" data-t="cta2">See what we build</a></div>
+      <ul class="promise"><li data-t="p1">Arabic and English from day one</li><li data-t="p2">You own all the code</li><li data-t="p3">Support after launch</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="board" aria-label="Our services at a glance">
+  <div class="grid wrap">
+    <div class="cell mark" aria-hidden="true"><svg><use href="#m2"/></svg></div>
+    <div class="cell"><div class="tag"><span data-t="s1">Business systems</span><b>نظامك</b></div>
+      <div class="bars">
+        <div class="bar"><span data-t="b1">Orders</span><i><b style="width:82%"></b></i><em>82%</em></div>
+        <div class="bar"><span data-t="b2">Stock</span><i><b style="width:64%"></b></i><em>64%</em></div>
+        <div class="bar"><span data-t="b3">Invoices</span><i><b style="width:91%"></b></i><em>91%</em></div>
+        <div class="bar"><span data-t="b4">Tickets</span><i><b style="width:38%"></b></i><em>38%</em></div>
+      </div></div>
+    <div class="cell"><div class="tag"><span data-t="s2">Software and apps</span><b>تطبيقك</b></div>
+      <div class="phone" aria-hidden="true"><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div></div></div>
+    <div class="cell"><div class="tag"><span data-t="s3">AI integrations</span><b>مساعدك</b></div>
+      <div class="chat"><p class="u" data-t="c1">Where is order 1042?</p><p class="a" data-t="c2">It shipped today and arrives Thursday. Want the tracking link?</p></div></div>
+    <div class="cell"><div class="tag"><span data-t="s4">Websites</span><b>موقعك</b></div>
+      <div class="browser" aria-hidden="true"><div class="top"><i></i><i></i><i></i></div><div class="pg"><i></i><i></i><i></i><b></b></div></div></div>
+    <div class="cell"><div class="tag"><span data-t="s5">Landing pages</span><b>صفحتك</b></div>
+      <div class="landing"><strong data-t="l1">Launch week: book your free demo</strong><div class="field" data-t="l2">Work email</div><div class="go" data-t="l3">Book my demo</div></div></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head"><h2 data-t="svcT">Everything your business runs on</h2><p data-t="svcP">From the system your team uses all day to the page your next customer lands on. One team, one standard of quality.</p></div>
+    <ul class="svc">
+      <li><div class="ico"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="4"/><path d="M4 12h24M11 12v15M15 18h8M15 22h5"/></svg></div>
+        <div><h3><span data-t="s1">Business systems</span><small>نظامك</small></h3><p class="lead" data-t="d1">ERP, CRM and the internal tools your team uses every day.</p></div>
+        <ul><li data-t="d1a">Inventory, sales and accounting</li><li data-t="d1b">CRM and customer portals</li><li data-t="d1c">HR, payroll and attendance</li><li data-t="d1d">Booking and operations dashboards</li></ul>
+        <p class="time"><span data-t="typ">Typical timeline</span><b data-t="t1">6–16 weeks</b></p></li>
+      <li><div class="ico"><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="4"/><path d="M14 25h4M5 10l-2 3 2 3M27 10l2 3-2 3"/></svg></div>
+        <div><h3><span data-t="s2">Software and apps</span><small>تطبيقك</small></h3><p class="lead" data-t="d2">Web and mobile apps built around how your business actually works.</p></div>
+        <ul><li data-t="d2a">Web apps and SaaS platforms</li><li data-t="d2b">iOS and Android apps</li><li data-t="d2c">APIs and integrations with payment gateways, shipping and the tools you already use</li><li data-t="d2d">Rebuilding old systems step by step</li></ul>
+        <p class="time"><span data-t="typ">Typical timeline</span><b data-t="t2">8–20 weeks</b></p></li>
+      <li><div class="ico"><svg viewBox="0 0 32 32"><path d="M6 8h20a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H14l-6 4v-4H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M16 12l1.3 2.7L20 16l-2.7 1.3L16 20l-1.3-2.7L12 16l2.7-1.3z"/></svg></div>
+        <div><h3><span data-t="s3">AI integrations</span><small>مساعدك</small></h3><p class="lead" data-t="d3">Put AI to work on your real data and daily tasks.</p></div>
+        <ul><li data-t="d3a">Customer chatbots on WhatsApp and your website, in Arabic and English</li><li data-t="d3b">Assistants that answer from your own documents and data</li><li data-t="d3c">Automated data entry, reports and document processing</li><li data-t="d3d">AI features inside your existing product</li></ul>
+        <p class="time"><span data-t="typ">Typical timeline</span><b data-t="t3">2–8 weeks</b></p></li>
+      <li><div class="ico"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M3 11h26M7 8h.01M10 8h.01M8 16h10M8 20h6M22 15v7"/></svg></div>
+        <div><h3><span data-t="s4">Websites</span><small>موقعك</small></h3><p class="lead" data-t="d4">Fast, bilingual company websites that are easy to update.</p></div>
+        <ul><li data-t="d4a">Company and portfolio websites</li><li data-t="d4b">Static sites that load fast and cost little to host</li><li data-t="d4c">Search basics and analytics set up</li><li data-t="d4d">Simple editing so your team can update content</li></ul>
+        <p class="time"><span data-t="typ">Typical timeline</span><b data-t="t4">2–6 weeks</b></p></li>
+      <li><div class="ico"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="4"/><path d="M10 9h12M10 13h8M10 19h12v4H10z"/></svg></div>
+        <div><h3><span data-t="s5">Landing pages</span><small>صفحتك</small></h3><p class="lead" data-t="d5">One focused page for a launch, a campaign or an offer.</p></div>
+        <ul><li data-t="d5a">Product launches and ad campaigns</li><li data-t="d5b">Lead forms connected to your inbox, sheet or CRM</li><li data-t="d5c">Arabic and English versions ready for ads</li><li data-t="d5d">Analytics and A/B testing ready</li></ul>
+        <p class="time"><span data-t="typ">Typical timeline</span><b data-t="t5">3–10 days</b></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band process" id="process">
+  <div class="wrap">
+    <div class="head"><h2 data-t="prT">How we work</h2><p data-t="prP">A clear path from first call to launch, with something you can see and test every step of the way.</p></div>
+    <ol class="route">
+      <li><span class="stop" aria-hidden="true"></span><h3 data-t="r1">Discover</h3><p data-t="r1p">We learn how your business works and agree on a clear scope, timeline and price.</p></li>
+      <li><span class="stop" aria-hidden="true"></span><h3 data-t="r2">Design</h3><p data-t="r2p">You see and approve the screens and flows before we write any code.</p></li>
+      <li><span class="stop" aria-hidden="true"></span><h3 data-t="r3">Build</h3><p data-t="r3p">Short cycles with a working demo every one to two weeks.</p></li>
+      <li><span class="stop" aria-hidden="true"></span><h3 data-t="r4">Launch and support</h3><p data-t="r4p">We go live, train your team and stay on for fixes and new features.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="head"><h2 data-t="wyT">Why Nezamak</h2><p data-t="wyP">We build software the way we'd want it built for our own business.</p></div>
+    <div class="why">
+      <div><h3 data-t="w1">Made for this region</h3><p data-t="w1p">Arabic and English with right-to-left done properly, local payment and shipping integrations, and teams that speak your language.</p></div>
+      <div><h3 data-t="w2">You own everything</h3><p data-t="w2p">Source code, designs, servers and accounts are in your name. No lock-in.</p></div>
+      <div><h3 data-t="w3">Clear scope, no surprises</h3><p data-t="w3p">A fixed scope and price for each phase, agreed in writing before work starts.</p></div>
+      <div><h3 data-t="w4">We stay after launch</h3><p data-t="w4p">Support plans for hosting, monitoring, fixes and steady improvements.</p></div>
+    </div>
+    <ul class="stack" aria-label="Technologies we use"><li>React</li><li>Next.js</li><li>Node.js</li><li>NestJS</li><li>TypeScript</li><li>Flutter</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>AWS</li><li>OpenAI</li><li>Claude</li></ul>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="faq wrap">
+    <div><h2 data-t="fqT">Questions clients ask</h2><p class="muted" style="margin-top:16px;max-width:22em" data-t="fqP">Something else on your mind? Send us a message and we will answer it directly.</p><a class="btn ghost" style="margin-top:20px" href="#contact" data-t="fqB">Ask a question</a></div>
+    <div>
+      <details><summary data-t="q1">How much does a project cost?</summary><p data-t="a1">It depends on the scope. After a free discovery call we send a fixed quote for each phase, so you know the full cost before we start.</p></details>
+      <details><summary data-t="q2">How long will it take?</summary><p data-t="a2">The timelines above are typical. Your quote includes an exact schedule with a demo at every milestone.</p></details>
+      <details><summary data-t="q3">Do I own the code?</summary><p data-t="a3">Yes. All source code, designs and accounts belong to you from day one.</p></details>
+      <details><summary data-t="q4">Can you work on a system I already have?</summary><p data-t="a4">Yes. We can review it, fix what's broken, add features or rebuild it step by step without stopping your business.</p></details>
+      <details><summary data-t="q5">Do you build in Arabic?</summary><p data-t="a5">Every product we build is bilingual and right-to-left ready unless you ask otherwise.</p></details>
+      <details><summary data-t="q6">Do you work with clients outside Egypt?</summary><p data-t="a6">Yes. We work with businesses across Egypt and the Gulf, remotely or in person in Cairo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="side">
+      <h2 data-t="ctT">Tell us what you need.</h2>
+      <p data-t="ctP">A few lines about your business and the system you have in mind is enough. We'll reply with next steps and a time for a free discovery call.</p>
+      <div class="ways"><a href="mailto:nezamak.eg@gmail.com"><span></span>nezamak.eg@gmail.com</a><a href="https://wa.me/201006593335"><span></span>+20 100 659 3335</a></div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2">
+        <label for="fn"><span data-t="fName">Your name</span><input id="fn" name="name" autocomplete="name"></label>
+        <label for="fc"><span data-t="fContact">Email or phone</span><input id="fc" name="contact" autocomplete="email"></label>
+      </div>
+      <label for="ft"><span data-t="fType">What do you need?</span>
+        <select id="ft" name="type">
+          <option data-t="s1">Business systems</option><option data-t="s2">Software and apps</option><option data-t="s3">AI integrations</option><option data-t="s4">Websites</option><option data-t="s5">Landing pages</option><option data-t="oNot">Not sure yet</option>
+        </select></label>
+      <label for="fm"><span data-t="fMsg">Tell us about your project</span><textarea id="fm" name="message" data-tp="fMsgP" placeholder="What does your business do, and what should the system help with?"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn primary" type="submit" data-t="fBtn">Prepare my message</button>
+      <div class="out" id="out" aria-live="polite">
+        <p data-t="oReady">Your message is ready. Send it by email or WhatsApp, or copy it.</p>
+        <pre id="msg"></pre>
+        <div class="ctas"><a class="btn primary" id="viaMail" href="#" data-t="oMail">Send by email</a><a class="btn ghost" id="viaWa" href="#" data-t="oWa">Send on WhatsApp</a><button class="btn ghost" type="button" id="copy" data-t="oCopy">Copy</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="foot wrap">
+    <div><a class="logo" href="#top"><svg><use href="#m"/></svg><span>nezamak</span></a><p class="muted" style="margin-top:12px" data-t="ftTag">Your system, done right. نظامك، مظبوط</p><small data-t="ftC">© 2026 Nezamak. Cairo, Egypt.</small></div>
+    <nav aria-label="Services"><strong data-t="nServices">Services</strong><a href="#services" data-t="s1">Business systems</a><a href="#services" data-t="s2">Software and apps</a><a href="#services" data-t="s3">AI integrations</a><a href="#services" data-t="s4">Websites</a><a href="#services" data-t="s5">Landing pages</a></nav>
+    <nav aria-label="Company"><strong data-t="ftCo">Company</strong><a href="#process" data-t="nProcess">How we work</a><a href="#why" data-t="nWhy">Why Nezamak</a><a href="#faq" data-t="nFaq">FAQ</a><a href="#contact" data-t="nContact">Contact</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const AR={nServices:"الخدمات",nProcess:"طريقة عملنا",nWhy:"لماذا نظامك",nFaq:"الأسئلة الشائعة",nContact:"تواصل معنا",cta:"ابدأ مشروعك",cta2:"شوف بنعمل إيه",
+h1a:"نظامك،",h1b:"مظبوط.",sub:"نصمم ونبني أنظمة الأعمال والبرمجيات الخاصة وحلول الذكاء الاصطناعي، بالإضافة إلى مواقع وصفحات هبوط سريعة، للشركات في مصر والخليج.",
+p1:"عربي وإنجليزي من أول يوم",p2:"الكود ملكك بالكامل",p3:"دعم بعد الإطلاق",
+s1:"أنظمة الأعمال",s2:"البرمجيات والتطبيقات",s3:"حلول الذكاء الاصطناعي",s4:"المواقع الإلكترونية",s5:"صفحات الهبوط",
+b1:"الطلبات",b2:"المخزون",b3:"الفواتير",b4:"الشكاوى",c1:"فين طلب رقم 1042؟",c2:"اتشحن النهارده وهيوصل يوم الخميس. تحب أبعتلك رابط التتبع؟",
+l1:"أسبوع الإطلاق: احجز عرضك المجاني",l2:"البريد الإلكتروني للعمل",l3:"احجز العرض",
+svcT:"كل ما يحتاجه عملك ليعمل",svcP:"من النظام الذي يستخدمه فريقك طوال اليوم إلى الصفحة التي يصل إليها عميلك القادم. فريق واحد ومستوى جودة واحد.",
+d1:"أنظمة ERP وCRM والأدوات الداخلية التي يستخدمها فريقك كل يوم.",d1a:"المخزون والمبيعات والحسابات",d1b:"إدارة العملاء وبوابات العملاء",d1c:"الموارد البشرية والرواتب والحضور",d1d:"الحجوزات ولوحات متابعة التشغيل",
+d2:"تطبيقات ويب وموبايل مبنية على طريقة عمل شركتك الفعلية.",d2a:"تطبيقات ويب ومنصات SaaS",d2b:"تطبيقات iOS وAndroid",d2c:"واجهات API وربط مع بوابات الدفع والشحن والأدوات التي تستخدمها بالفعل",d2d:"إعادة بناء الأنظمة القديمة خطوة بخطوة",
+d3:"خلّي الذكاء الاصطناعي يشتغل على بياناتك ومهامك اليومية.",d3a:"روبوتات محادثة للعملاء على واتساب وموقعك بالعربي والإنجليزي",d3b:"مساعدون يجيبون من مستنداتك وبياناتك الخاصة",d3c:"أتمتة إدخال البيانات والتقارير ومعالجة المستندات",d3d:"إضافة مزايا ذكاء اصطناعي داخل منتجك الحالي",
+d4:"مواقع شركات سريعة وثنائية اللغة وسهلة التحديث.",d4a:"مواقع الشركات ومعارض الأعمال",d4b:"مواقع ثابتة سريعة التحميل وقليلة تكلفة الاستضافة",d4c:"إعداد أساسيات محركات البحث والتحليلات",d4d:"تعديل سهل ليتمكن فريقك من تحديث المحتوى",
+d5:"صفحة واحدة مركّزة لإطلاق منتج أو حملة أو عرض.",d5a:"إطلاق المنتجات والحملات الإعلانية",d5b:"نماذج تسجيل مرتبطة ببريدك أو جدولك أو نظام CRM",d5c:"نسخ عربية وإنجليزية جاهزة للإعلانات",d5d:"جاهزة للتحليلات واختبارات A/B",
+typ:"المدة المعتادة",t1:"6–16 أسبوعًا",t2:"8–20 أسبوعًا",t3:"2–8 أسابيع",t4:"2–6 أسابيع",t5:"3–10 أيام",
+prT:"طريقة عملنا",prP:"مسار واضح من أول مكالمة حتى الإطلاق، مع شيء تقدر تشوفه وتجربه في كل خطوة.",
+r1:"نفهم",r1p:"نتعرف على طريقة عمل شركتك ونتفق على نطاق واضح ومدة وسعر.",r2:"نصمم",r2p:"تشوف الشاشات وخطوات الاستخدام وتوافق عليها قبل كتابة أي كود.",r3:"نبني",r3p:"دورات قصيرة مع نسخة تجريبية تعمل كل أسبوع أو أسبوعين.",r4:"نطلق وندعم",r4p:"نطلق النظام وندرّب فريقك ونفضل معاك للإصلاحات والمزايا الجديدة.",
+wyT:"لماذا نظامك",wyP:"نبني البرمجيات بالطريقة التي نريدها لشركتنا نحن.",
+w1:"مصمم لمنطقتنا",w1p:"عربي وإنجليزي مع دعم كامل للكتابة من اليمين لليسار، وربط مع وسائل الدفع والشحن المحلية، وفريق يتكلم لغتك.",
+w2:"كل شيء ملكك",w2p:"الكود والتصميمات والخوادم والحسابات باسمك. بدون أي احتكار.",
+w3:"نطاق واضح بدون مفاجآت",w3p:"نطاق وسعر ثابت لكل مرحلة، متفق عليه كتابيًا قبل بدء العمل.",
+w4:"معاك بعد الإطلاق",w4p:"خطط دعم للاستضافة والمراقبة والإصلاحات والتحسين المستمر.",
+fqT:"أسئلة يسألها العملاء",fqP:"عندك سؤال تاني؟ ابعتلنا رسالة وهنرد عليك مباشرة.",fqB:"اسأل سؤالك",q1:"كم تكلفة المشروع؟",a1:"تعتمد على النطاق. بعد مكالمة تعارف مجانية نرسل عرض سعر ثابت لكل مرحلة، فتعرف التكلفة كاملة قبل أن نبدأ.",
+q2:"كم يستغرق التنفيذ؟",a2:"المدد المذكورة أعلاه تقديرية. عرض السعر يتضمن جدولًا زمنيًا دقيقًا مع عرض تجريبي عند كل مرحلة.",
+q3:"هل الكود ملكي؟",a3:"نعم. كل الكود والتصميمات والحسابات ملكك من أول يوم.",
+q4:"هل تعملون على نظام موجود عندي؟",a4:"نعم. نراجعه ونصلح الأعطال ونضيف المزايا أو نعيد بناءه خطوة بخطوة دون أن يتوقف عملك.",
+q5:"هل تبنون بالعربي؟",a5:"كل منتج نبنيه ثنائي اللغة وجاهز للكتابة من اليمين لليسار، إلا إذا طلبت غير ذلك.",
+q6:"هل تعملون مع عملاء خارج مصر؟",a6:"نعم. نعمل مع شركات في مصر والخليج، عن بُعد أو بشكل مباشر في القاهرة.",
+ctT:"قولنا محتاج إيه.",ctP:"سطرين عن شركتك والنظام اللي في بالك كفاية. هنرد عليك بالخطوات الجاية وميعاد لمكالمة تعارف مجانية.",
+fName:"اسمك",fContact:"البريد الإلكتروني أو الهاتف",fType:"محتاج إيه؟",oNot:"مش متأكد لسه",fMsg:"احكيلنا عن مشروعك",fMsgP:"شركتك بتعمل إيه، وعايز النظام يساعدك في إيه؟",fBtn:"جهّز رسالتي",
+oReady:"رسالتك جاهزة. ابعتها بالبريد أو واتساب، أو انسخها.",oMail:"إرسال بالبريد",oWa:"إرسال على واتساب",oCopy:"نسخ",oCopied:"تم النسخ",
+ftTag:"نظامك، مظبوط. Your system, done right.",ftC:"© 2026 نظامك. القاهرة، مصر.",ftCo:"الشركة",
+eName:"من فضلك اكتب اسمك.",eContact:"من فضلك اكتب بريدك الإلكتروني أو رقم هاتفك.",eMsg:"من فضلك اكتب سطرًا على الأقل عن مشروعك."};
+const EN={oCopied:"Copied",eName:"Please add your name.",eContact:"Please add an email or phone number.",eMsg:"Please write at least a line about your project."};
+const els=[...document.querySelectorAll('[data-t]')];
+els.forEach(e=>{EN[e.dataset.t]??=e.textContent});
+const ph=[...document.querySelectorAll('[data-tp]')];
+ph.forEach(e=>{EN[e.dataset.tp]??=e.placeholder});
+const btn=document.getElementById('lang');
+let lang='en';
+const t=k=>(lang==='ar'?AR:EN)[k]??EN[k]??'';
+function apply(l){
+  lang=l;const D=l==='ar'?AR:EN;
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  els.forEach(e=>{const v=D[e.dataset.t]??EN[e.dataset.t];if(v!=null)e.textContent=v});
+  ph.forEach(e=>{e.placeholder=D[e.dataset.tp]??EN[e.dataset.tp]});
+  btn.textContent=l==='ar'?'English':'عربي';
+  document.title=l==='ar'?'نظامك':'Nezamak';
+  try{localStorage.setItem('nz-lang',l)}catch(_){}
+  if(out.classList.contains('on'))build();
+}
+const f=document.getElementById('f'),out=document.getElementById('out'),msg=document.getElementById('msg'),err=document.getElementById('err');
+const MAIL='nezamak.eg@gmail.com',WA='201006593335';
+function build(){
+  const n=f.name.value.trim(),c=f.contact.value.trim(),ty=f.type.options[f.type.selectedIndex].textContent,m=f.message.value.trim();
+  const text=lang==='ar'?`مرحبًا نظامك،\n\nالاسم: ${n}\nللتواصل: ${c}\nالمطلوب: ${ty}\n\n${m}`:`Hi Nezamak,\n\nName: ${n}\nContact: ${c}\nI need: ${ty}\n\n${m}`;
+  msg.textContent=text;
+  document.getElementById('viaMail').href=`mailto:${MAIL}?subject=${encodeURIComponent((lang==='ar'?'مشروع جديد: ':'New project: ')+ty)}&body=${encodeURIComponent(text)}`;
+  document.getElementById('viaWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+}
+f.addEventListener('submit',ev=>{
+  ev.preventDefault();
+  let e='';
+  if(!f.name.value.trim())e=t('eName');else if(!f.contact.value.trim())e=t('eContact');else if(!f.message.value.trim())e=t('eMsg');
+  err.textContent=e;
+  if(e){out.classList.remove('on');return}
+  build();out.classList.add('on');out.scrollIntoView({block:'nearest'});
+});
+document.getElementById('copy').addEventListener('click',async ev=>{
+  const b=ev.currentTarget;
+  try{await navigator.clipboard.writeText(msg.textContent);b.textContent=t('oCopied');setTimeout(()=>{b.textContent=t('oCopy')},1600)}
+  catch(_){const r=document.createRange();r.selectNodeContents(msg);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+});
+btn.addEventListener('click',()=>apply(lang==='ar'?'en':'ar'));
+let saved=null;try{saved=localStorage.getItem('nz-lang')}catch(_){}
+if(saved==='ar')apply('ar');
+}
+</script>
+</body>
+</html>
